@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Agents Directory</title>
+    <link rel="stylesheet" href="agents.css">
+    <style>
+        /* Add styles for the modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+        }
+        .close-btn {
+            float: right;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">UrbanHive</div>
+            <div class="nav-buttons">
+                
+            </div>
+        </div>
+    </nav>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Agents</button>
+        <select id="location-filter">
+            <option value="all">Location</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Salem">Salem</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+        </select>
+        <select id="experience-filter">
+            <option value="all">By Experience</option>
+            <option value="less5">Less than 5 years</option>
+            <option value="5-10">5-10 years</option>
+            <option value="more10">More than 10 years</option>
+        </select>
+        <select id="language-filter">
+            <option value="all">Language</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Kannada">Kannada</option>
+        </select>
+        <button class="filter-btn" id="clear-filters">Clear All</button>
+    </div>
+    <div id="confirmation-message" class="hidden">
+        <div class="checkmark-container">
+            <span class="checkmark">✔</span>
+        </div>
+        <p class="confirmation-text">Appointment Booked Successfully!</p>
+    </div>
+    
+<!-- Modal for Booking Form -->
+<div id="booking-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close-booking-modal">&times;</span>
+        <h2>Book an Appointment</h2>
+        <form id="booking-form">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Your Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Preferred Time</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Additional Message</label>
+                <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn submit-btn">Submit</button>
+        </form>
+    </div>
+</div>
+    <div class="container">
+        <main>
+            <div class="header">
+                <h1>Real Estate Agents</h1>
+                <div class="agents-count" id="agent-count"></div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active">Top Transacting Agents</div>
+                <div class="tab">Top Rated Agents</div>
+            </div>
+
+            <div id="agents-list">
+                <!-- Agents will be inserted here dynamically -->
+            </div>
+            <div class="appointments-section">
+                <div class="appointments-header">
+                    <h2>Upcoming Appointments</h2>
+                </div>
+                <div class="appointments-grid" id="upcoming-appointments">
+                    <!-- Appointments will be inserted here dynamically -->
+                </div>
+            </div>
+        </main>
+
+        <aside class="top-agents">
+            <h2>Top Rated Agents</h2>
+            <div id="top-agents-list"></div>
+            
+        </aside>
+    </div>
+    
+
+    <!-- Modal for Agent Profile -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-agent-details"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample agent data with additional fields
+        const agents = [
+            {
+                id: 1,
+                name: "Ravi Kumar",
+                avatar: "https://img.freepik.com/free-photo/young-man-happy-expression-business-desk-company-concept-ai-generated_1194-589229.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: true,
+                isTrusted: true,
+                company: "Premier Realty",
+                location: "Bangalore",
+                experience: 3,
+                listings: 106,
+                languages: ["English", "Hindi", "Kannada"],
+                rating: 4.8,
+                reviews: 8,
+                verifiedTransactions: 2,
+                skills: ["Negotiation", "Market Analysis", "Client Relations"],
+                specialization: "Residential Properties",
+                about: "With over 5 years of experience, I specialize in helping clients find their dream homes in Bangalore. My focus is on delivering exceptional service and building long-term relationships."
+            },
+            {
+                id: 2,
+                name: "Priya Sharma",
+                avatar: "https://img.freepik.com/free-photo/hyperfocal-0_155003-12659.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: true,
+                isTrusted: false,
+                company: "Invest Smart Estate",
+                location: "chennai",
+                experience: 10,
+                listings: 525,
+                languages: ["English", "Hindi"],
+                rating: 5.0,
+                reviews: 5,
+                verifiedTransactions: 15,
+                skills: ["Property Valuation", "Investment Strategies", "Legal Documentation"],
+                specialization: "Commercial Properties",
+                about: "I have a decade of experience in the real estate industry, specializing in commercial properties. My goal is to help investors make smart decisions."
+            },
+            {
+                id: 3,
+                name: "Amita Mehta",
+                avatar: "https://img.freepik.com/free-vector/floral-letter-font-romantic-typography_53876-100404.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: false,
+                isTrusted: true,
+                company: "Smart Homes Realty",
+                location: "Mumbai",
+                experience: 10,
+                listings: 75,
+                languages: ["English", "hindi"],
+                rating: 4.6,
+                reviews: 6,
+                verifiedTransactions: 8,
+                skills: ["Customer Service", "Property Marketing", "Interior Design"],
+                specialization: "Luxury Homes",
+                about: "I am passionate about helping clients find luxury homes that match their lifestyle. With 3 years of experience, I ensure a seamless buying experience."
+            },
+            {
+                id: 4,
+                name: "Sonia patel",
+                avatar: "https://img.freepik.com/free-vector/green-elegant-floral-letter-s-vector_53876-168301.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: false,
+                isTrusted: false,
+                company: "Pinnacle Properties",
+                location: "Pune",
+                experience: 12,
+                listings: 550,
+                languages: ["English", "Hindi"],
+                rating: 4.9,
+                reviews: 12,
+                verifiedTransactions: 20,
+                skills: ["Property Management", "Sales Strategies", "Client Negotiation"],
+                specialization: "Rental Properties",
+                about: "With 12 years of experience, I specialize in rental properties and helping clients find the perfect space for their needs."
+            },
+            {
+                id: 5,
+                name: "Rajesh Kumar",
+                avatar: "https://img.freepik.com/free-photo/young-indian-man-black-suit-bow-tie-posed-outdoor_627829-1733.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: false,
+                isTrusted: false,
+                company: "Pinnacle Properties",
+                location: "Pune",
+                experience: 12,
+                listings: 440,
+                languages: ["English", "Hindi"],
+                rating: 4.9,
+                reviews: 12,
+                verifiedTransactions: 20,
+                skills: ["Property Management", "Sales Strategies", "Client Negotiation"],
+                specialization: "Rental Properties",
+                about: "With 12 years of experience, I specialize in rental properties and helping clients find the perfect space for their needs."
+            },  
+             {
+                id: 6,
+                name: "Deepa reddy",
+                avatar: "https://img.freepik.com/premium-photo/portrait-indian-businesswoman-white-background-holding-notebook_665346-26982.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: false,
+                isTrusted: false,
+                company: "Pinnacle Properties",
+                location: "Salem",
+                experience: 3,
+                listings: 180,
+                languages: ["English", "tamil"],
+                rating: 4.9,
+                reviews: 12,
+                verifiedTransactions: 20,
+                skills: ["Property Management", "Sales Strategies", "Client Negotiation"],
+                specialization: "Rental Properties",
+                about: "With 12 years of experience, I specialize in rental properties and helping clients find the perfect space for their needs."
+            },
+            {
+                id: 7,
+                name: "Vijay agarwal",
+                avatar: "https://img.freepik.com/free-photo/professional-lawyer_1098-21012.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: false,
+                isTrusted: false,
+                company: "Pinnacle Properties",
+                location: "Bangalore",
+                experience: 12,
+                listings: 420,
+                languages: ["English", "Hindi","Kannada"],
+                rating: 4.9,
+                reviews: 12,
+                verifiedTransactions: 20,
+                skills: ["Property Management", "Sales Strategies", "Client Negotiation"],
+                specialization: "Rental Properties",
+                about: "With 12 years of experience, I specialize in rental properties and helping clients find the perfect space for their needs."
+            },
+            {
+                id: 8,
+                name: "Sandeep verma",
+                avatar: "https://img.freepik.com/free-photo/cheerful-indian-businessman-smiling-closeup-portrait-jobs-career-campaign_53876-129417.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: false,
+                isTrusted: false,
+                company: "Pinnacle Properties",
+                location: "Mumbai",
+                experience: 12,
+                listings: 240,
+                languages: ["English", "Hindi"],
+                rating: 4.9,
+                reviews: 12,
+                verifiedTransactions: 20,
+                skills: ["Property Management", "Sales Strategies", "Client Negotiation"],
+                specialization: "Rental Properties",
+                about: "With 12 years of experience, I specialize in rental properties and helping clients find the perfect space for their needs."
+            },
+            {
+                id: 9,
+                name: "Priya",
+                avatar: "https://img.freepik.com/free-photo/happy-businesswoman-holding-folder_74855-5075.jpg?ga=GA1.1.646016531.1720619698&semt=ais_hybrid",
+                isPro: false,
+                isTrusted: false,
+                company: "Pinnacle Properties",
+                location: "Chennai",
+                experience: 2,
+                listings: 120,
+                languages: ["English", "Hindi","Tamil"],
+                rating: 4.9,
+                reviews: 12,
+                verifiedTransactions: 20,
+                skills: ["Property Management", "Sales Strategies", "Client Negotiation"],
+                specialization: "Rental Properties",
+                about: "With 12 years of experience, I specialize in rental properties and helping clients find the perfect space for their needs."
+            }
+        ];
+
+        // Function to render agents
+        function renderAgents(filteredAgents = agents) {
+            const agentsList = document.getElementById('agents-list');
+            document.getElementById('agent-count').innerText = `${filteredAgents.length} Agents Found`;
+            
+            agentsList.innerHTML = filteredAgents.map(agent => `
+                <div class="agent-card">
+                    <div class="agent-info">
+                        <img src="${agent.avatar}" alt="${agent.name}" class="agent-avatar">
+                        <div class="agent-details">
+                            <div class="agent-name-section">
+                                <span class="agent-name">${agent.name}</span>
+                                ${agent.isPro ? '<span class="badge pro-badge">Pro Agent</span>' : ''}
+                                ${agent.isTrusted ? '<span class="badge trusted-badge">Trusted Partner</span>' : ''}
+                            </div>
+                            <div class="company-info">${agent.company} • ${agent.location}</div>
+                            <div class="stats-grid">
+                                <div>
+                                    <div class="stat-label">${agent.experience} Years Experience</div>
+                                    <div>${agent.listings} Listings</div>
+                                </div>
+                                <div>
+                                    <div class="stat-label">Languages</div>
+                                    <div>${agent.languages.join(', ')}</div>
+                                </div>
+                            </div>
+                            <div class="agent-actions">
+                                <div class="rating">
+                                    <span class="star">★</span>
+                                    <strong>${agent.rating}</strong>
+                                    <span class="review-count">(${agent.reviews} Ratings)</span>
+                                </div>
+                                <div class="action-buttons">
+                               <button class="btn whatsapp-btn" onclick="openWhatsApp()">💬 WhatsApp</button>
+                                    <button class="btn book-btn">Book an Appointment</button>
+                                    <button class="btn profile-btn" data-id="${agent.id}">View My Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+
+
+            // Add event listeners to "View My Profile" buttons
+            document.querySelectorAll('.profile-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const agentId = button.getAttribute('data-id');
+                    const agent = agents.find(a => a.id === parseInt(agentId));
+                    openModal(agent);
+                });
+            });
+            
+        }
+
+        // Function to open the modal with agent details
+        function openModal(agent) {
+            const modal = document.getElementById('profile-modal');
+            const modalContent = document.getElementById('modal-agent-details');
+            modalContent.innerHTML = `
+                <h2>${agent.name}</h2>
+                <p><strong>Company:</strong> ${agent.company}</p>
+                <p><strong>Location:</strong> ${agent.location}</p>
+                <p><strong>Experience:</strong> ${agent.experience} years</p>
+                <p><strong>Specialization:</strong> ${agent.specialization}</p>
+                <p><strong>Skills:</strong> ${agent.skills.join(', ')}</p>
+                <p><strong>About:</strong> ${agent.about}</p>
+                <p><strong>Rating:</strong> ${agent.rating} (${agent.reviews} Reviews)</p>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        // Function to close the modal
+        document.querySelector('.close-btn').addEventListener('click', () => {
+            document.getElementById('profile-modal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside the modal content
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('profile-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+    const bookingModal = document.getElementById("booking-modal");
+    const closeBookingModal = document.getElementById("close-booking-modal");
+    const bookButtons = document.querySelectorAll(".book-btn");
+    const confirmationMessage = document.getElementById("confirmation-message");
+    const bookingForm = document.getElementById("booking-form");
+    let appointments = [];
+    let selectedAgentId = null;
+
+    // Show modal when any "Book an Appointment" button is clicked
+    bookButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            selectedAgentId = this.closest('.agent-card').querySelector('.profile-btn').dataset.id;
+            bookingModal.style.display = "flex";
+        });
+    });
+
+    // Hide modal when close button is clicked
+    closeBookingModal.addEventListener("click", function () {
+        bookingModal.style.display = "none";
+    });
+
+    // Handle form submission
+    bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        // Get form data
+        const formData = new FormData(bookingForm);
+        const agent = agents.find(a => a.id === parseInt(selectedAgentId));
+
+        // Create new appointment
+        const appointment = {
+            id: Date.now(),
+            name: formData.get('name'),
+            email: formData.get('email'),
+            date: formData.get('date'),
+            time: formData.get('time'),
+            agentName: agent.name,
+            agentId: agent.id
+        };
+
+        // Add to appointments array
+        appointments.push(appointment);
+
+        // Sort appointments by date and time
+        appointments.sort((a, b) => {
+            const dateA = new Date(`${a.date} ${a.time}`);
+            const dateB = new Date(`${b.date} ${b.time}`);
+            return dateA - dateB;
+        });
+
+        // Update appointments display
+        renderUpcomingAppointments();
+
+        // Hide modal and show confirmation
+        bookingModal.style.display = "none";
+        confirmationMessage.style.display = "block";
+        setTimeout(() => {
+            confirmationMessage.style.display = "none";
+        }, 2000);
+
+        // Reset form
+        bookingForm.reset();
+    });
+
+    function renderUpcomingAppointments() {
+        const appointmentsContainer = document.getElementById('upcoming-appointments');
+
+        if (appointments.length === 0) {
+            appointmentsContainer.innerHTML = `
+                <div class="no-appointments">
+                    No upcoming appointments scheduled
+                </div>
+            `;
+            return;
+        }
+
+        appointmentsContainer.innerHTML = appointments
+            .filter(appointment => {
+                const appointmentDate = new Date(`${appointment.date} ${appointment.time}`);
+                return appointmentDate >= new Date();
+            })
+            .map(appointment => {
+                const appointmentDate = new Date(`${appointment.date} ${appointment.time}`);
+                const formattedDate = appointmentDate.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                const formattedTime = appointmentDate.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                return `
+                    <div class="appointment-card">
+                        <div class="appointment-date">${formattedDate}</div>
+                        <div class="appointment-time">${formattedTime}</div>
+                        <div class="appointment-agent">With ${appointment.agentName}</div>
+                        <div class="appointment-client">Client: ${appointment.name}</div>
+                    </div>
+                `;
+            })
+            .join('');
+    }
+
+    // Initialize appointments display
+    renderUpcomingAppointments();
+});
+        // Rest of the code (filterAgents, renderTopRatedAgents, etc.) remains the same
+        function renderTopRatedAgents() {
+            const topAgentsList = document.getElementById('top-agents-list');
+            const topRatedAgents = agents
+                .sort((a, b) => b.rating - a.rating) // Sort by rating in descending order
+                .slice(0, 3); // Get the top 3 agents
+    
+            topAgentsList.innerHTML = topRatedAgents.map(agent => `
+                <div class="top-agent-card">
+                    <img src="${agent.avatar}" alt="${agent.name}" class="top-agent-avatar">
+                    <div class="top-agent-details">
+                        <div class="top-agent-name">${agent.name}</div>
+                        <div class="top-agent-rating">
+                            <span class="star">★</span>
+                            <strong>${agent.rating}</strong>
+                            <span class="review-count">(${agent.reviews} Ratings)</span>
+                        </div>
+                        <div class="top-agent-location">${agent.location}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+    const bookingModal = document.getElementById("booking-modal");
+    const closeBookingModal = document.getElementById("close-booking-modal");
+    const bookButtons = document.querySelectorAll(".book-btn");
+    const confirmationMessage = document.getElementById("confirmation-message");
+    const bookingForm = document.getElementById("booking-form"); // Ensure your form has this ID
+
+    // Show modal when any "Book an Appointment" button is clicked
+    bookButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            bookingModal.style.display = "flex"; // Show modal
+        });
+    });
+
+    // Hide modal when close button is clicked
+    closeBookingModal.addEventListener("click", function () {
+        bookingModal.classList.add("fade-out");
+        setTimeout(() => {
+            bookingModal.style.display = "none";
+            bookingModal.classList.remove("fade-out");
+        }, 500);
+    });
+
+    // Handle form submission with animation
+    bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent actual form submission
+
+        // Hide modal smoothly
+        bookingModal.classList.add("fade-out");
+        setTimeout(() => {
+            bookingModal.style.display = "none";
+            bookingModal.classList.remove("fade-out");
+
+            // Show confirmation animation
+            confirmationMessage.style.display = "block";
+            confirmationMessage.style.opacity = "1";
+            confirmationMessage.style.transform = "translate(-50%, -50%) scale(1)";
+        }, 500);
+
+        // Hide confirmation after a few seconds
+        setTimeout(() => {
+            confirmationMessage.style.opacity = "0";
+            confirmationMessage.style.transform = "translate(-50%, -50%) scale(0.8)";
+            setTimeout(() => {
+                confirmationMessage.style.display = "none";
+            }, 500);
+        }, 2000);
+    });
+});
+
+
+        
+    
+        function filterAgents() {
+            const selectedLocation = document.getElementById('location-filter').value;
+            const selectedExperience = document.getElementById('experience-filter').value;
+            const selectedLanguage = document.getElementById('language-filter').value;
+    
+            let filteredAgents = agents.filter(agent => 
+                (selectedLocation === 'all' || agent.location === selectedLocation) &&
+                (selectedExperience === 'all' ||
+                 (selectedExperience === 'less5' && agent.experience < 5) ||
+                 (selectedExperience === '5-10' && agent.experience >= 5 && agent.experience <= 10) ||
+                 (selectedExperience === 'more10' && agent.experience > 10)) &&
+                (selectedLanguage === 'all' || agent.languages.includes(selectedLanguage))
+            );
+    
+            renderAgents(filteredAgents);
+        }
+    
+        document.getElementById('location-filter').addEventListener('change', filterAgents);
+        document.getElementById('experience-filter').addEventListener('change', filterAgents);
+        document.getElementById('language-filter').addEventListener('change', filterAgents);
+        document.getElementById('clear-filters').addEventListener('click', () => {
+            document.getElementById('location-filter').value = 'all';
+            document.getElementById('experience-filter').value = 'all';
+            document.getElementById('language-filter').value = 'all';
+            renderAgents();
+        });
+        
+    
+        renderAgents();
+        renderTopRatedAgents(); // Render top-rated agents
+        function openWhatsApp() {
+    // Replace "1234567890" with your actual WhatsApp number (include country code without '+')
+    let phoneNumber = "1234567890";  
+    let whatsappURL = "https://wa.me/" + phoneNumber;
+    window.open(whatsappURL, "_blank"); // Opens in a new tab
+}
+    </script>
+</body>
+</html>

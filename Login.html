@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form with Validation</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="background">
+        <div class="content-container">
+            <div class="text-content">
+                <h1>Take control of the service experience during your property search & ownership journey</h1>
+                <ul>
+                    <li>🏢 Provide more information about your property needs</li>
+                    <li>❤️ Shortlist more properties for site visits & evaluation</li>
+                    <li>⭐ Rate your experience with us and give feedback</li>
+                    <li>👤 View assigned sales expert’s profile & request for change if required</li>
+                    <li>📅 Manage your meetings/site visits schedule</li>
+                </ul>
+            </div>
+            <div class="form-container">
+                <h2>Register to Continue</h2>
+                <form id="registrationForm" action="http://localhost/Urbanhive/Register.php" method="POST">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" maxlength="10" pattern="\d{10}" title="Please enter exactly 10 digits" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="agent">Agent</option>
+                        <option value="customer">Customer</option>
+                    </select>
+
+                    <!-- Additional Fields for Agent -->
+                    <div id="agentFields" style="display: none;">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" name="companyName" placeholder="Enter your company name">
+
+                        <label for="numberOfListings">Number of Listings</label>
+                        <input type="number" id="numberOfListings" name="numberOfListings" placeholder="Enter number of listings">
+
+                        <label for="numberOfTransactions">Number of Transactions</label>
+                        <input type="number" id="numberOfTransactions" name="numberOfTransactions" placeholder="Enter number of transactions">
+
+                        <label for="languagesKnown">Languages Known</label>
+                        <input type="text" id="languagesKnown" name="languagesKnown" placeholder="Enter languages known">
+
+                        <label for="yearsOfExperience">Years of Experience</label>
+                        <input type="number" id="yearsOfExperience" name="yearsOfExperience" placeholder="Enter years of experience">
+
+                        <label for="description">Short Description</label>
+                        <textarea id="description" name="description" placeholder="Enter a short description"></textarea>
+                    </div>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required pattern="^[A-Za-z\d!@#$%^&*]{5}$" title="Password must be exactly 5 characters long.">
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+
+                    <button type="submit">Proceed to Register</button>
+                </form>
+                <!-- Link to the login page -->
+                <p class="login-link"><a href="http://localhost/Urbanhive/register.html">Already have an account? Login</a></p>
+            </div>
+        </div>
+        <div class="wave"></div>
+    </div>
+
+    <script src="loginscript.js"></script>
+</body>
+</html>

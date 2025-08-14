@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            background-color: #f5f5f5;
+            transition: background 0.5s, color 0.5s;
+        }
+        .dark-mode {
+            background-color: #2c2c54;
+            color: white;
+        }
+        .sidebar {
+            width: 250px;
+            background: #01070c;
+            padding: 15px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+        .dark-mode .sidebar {
+            background: #1e1e40;
+        }
+        .sidebar button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            background:  rgb(115, 96, 214);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .chat-container {
+            flex: 1;
+            padding: 15px;
+        }
+        .chat-box {
+            height: 300px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .dark-mode .chat-box {
+            border-bottom: 1px solid #777;
+        }
+        .input-container {
+            display: flex;
+            margin-top: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .dark-mode input {
+            background: #444;
+            color: white;
+            border: 1px solid #888;
+        }
+        button.send-btn {
+            padding: 10px;
+            background: rgb(115, 96, 214);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        .toggle-mode {
+            padding: 10px;
+            margin-top: 10px;
+            background: #444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body onload="autoGreet()">
+    <div class="sidebar">
+        <button onclick="searchProperty()">🏡 Search Properties</button>
+        <button onclick="mortgageCalculator()">🏦 Mortgage Calculator</button>
+        <button onclick="scheduleTour()">📅 Schedule a Virtual Tour</button>
+        <button onclick="contactAgent()">📞 Contact an Agent</button>
+        <button onclick="showTips()">💡 Home Buying Tips</button>
+        <button class="toggle-mode" onclick="toggleMode()">🌙 Toggle Dark Mode</button>
+    </div>
+    
+    <div class="chat-container">
+        <h3>RealEstateBot 🤖</h3>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="input-container">
+            <input type="text" id="userInput" placeholder="Ask about properties...">
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+            <button class="send-btn" onclick="startSpeechRecognition()">🎤</button>
+        </div>
+    </div>
+    
+    <script>
+        function autoGreet() {
+            addMessage("RealEstateBot 🤖", "Hello! How can I assist you today?");
+        }
+
+        function sendMessage() {
+            let userInput = document.getElementById("userInput").value;
+            if (userInput.trim() === "") return;
+            addMessage("You", userInput);
+            document.getElementById("userInput").value = "";
+        }
+
+        function addMessage(sender, message) {
+            let chatBox = document.getElementById("chatBox");
+            let messageElement = document.createElement("p");
+            messageElement.innerHTML = `<strong>${sender}:</strong> ${message}`;
+            chatBox.appendChild(messageElement);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function searchProperty() {
+    let query = prompt("Enter city or area:");
+    if (query) {
+        let formattedQuery = query.trim().toLowerCase().replace(/\s+/g, "-"); // Converts spaces to hyphens for proper URL formatting
+        window.open(`https://www.squareyards.com/search?city=${formattedQuery}`, "_blank");
+    }
+}
+
+
+function mortgageCalculator() {
+    let homePrice = parseFloat(prompt("Enter the home price in ₹:"));
+    let downPayment = parseFloat(prompt("Enter your down payment in ₹:"));
+    let interestRate = parseFloat(prompt("Enter interest rate (%):"));
+    let years = parseInt(prompt("Enter loan term (years):"));
+
+    if (!isNaN(homePrice) && !isNaN(downPayment) && !isNaN(interestRate) && !isNaN(years)) {
+        let loanAmount = homePrice - downPayment;
+        let monthlyRate = (interestRate / 100) / 12;
+        let months = years * 12;
+        let monthlyPayment = (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+
+        alert(`Estimated Monthly Payment: ₹${monthlyPayment.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`);
+    } else {
+        alert("Invalid input. Please enter valid numbers.");
+    }
+}
+
+
+        function scheduleTour() {
+            let property = prompt("Enter the property name or ID:");
+            if (property) {
+                alert(`Your virtual tour for ${property} has been scheduled! Our agent will contact you soon.`);
+            }
+        }
+
+        function contactAgent() {
+            alert("Call us at 1234567890 or email support@realestate.com.");
+        }
+
+        function showTips() {
+            alert("🏡 Home Buying Tips:\n1. Get pre-approved for a mortgage.\n2. Research the neighborhood.\n3. Check for hidden costs (property taxes, maintenance).\n4. Hire a professional home inspector.");
+        }
+
+        function startSpeechRecognition() {
+            let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'en-US';
+            recognition.start();
+            recognition.onresult = function(event) {
+                document.getElementById("userInput").value = event.results[0][0].transcript;
+            };
+        }
+
+        function toggleMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+</html>

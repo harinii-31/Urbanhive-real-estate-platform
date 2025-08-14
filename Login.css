@@ -1,0 +1,122 @@
+/* General reset and background styling */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                url('https://wallpapers.com/images/featured/new-york-aesthetic-pictures-hdj6cfehppy286jt.jpg') no-repeat center center/cover;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Container for content */
+.content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Side text content */
+.text-content {
+    max-width: 50%;
+    padding: 20px;
+}
+
+.text-content h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.text-content ul {
+    list-style-type: none;
+    padding: 0;
+    font-size: 16px;
+}
+
+.text-content ul li {
+    margin: 10px 0;
+}
+
+/* Form container */
+.form-container {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    border-radius: 8px;
+    width: 300px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form label {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+#agentFields {
+    margin-top: 20px;
+}
+
+#agentFields label {
+    display: block;
+    margin-top: 10px;
+}
+
+#agentFields input, #agentFields textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+form button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #0056b3;
+}
+
+/* Style for the login link */
+.login-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.login-link a {
+    text-decoration: none;
+    color: #007BFF; /* Blue color for the link */
+    font-size: 16px;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+

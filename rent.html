@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Properties | Find Your Perfect Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="rent.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Urban Hive</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="header-section">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-white">Find Your Perfect Rental Home</h1>
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addPropertyModal">
+                    <i class="fas fa-plus"></i> Add New Property
+                </button>
+            </div>
+            <div class="search-container">
+                <form id="propertySearchForm" class="row g-3">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" id="locationInput" placeholder="Enter location">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="priceRange">
+                            <option value="">Price Range</option>
+                            <option value="500-1000">rs.500 - rs.1,000</option>
+                            <option value="1000-2000">rs.1,000 - rs.2,000</option>
+                            <option value="2000-3000">rs.2,000 - rs3,000</option>
+                            <option value="3000+">rs.3,000+</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="propertyType">
+                            <option value="">Property Type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="House">House</option>
+                            <option value="Condo">Condo</option>
+                            <option value="Studio">Studio</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Property Listings Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row" id="propertyListings">
+                <!-- Property Card 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card" data-location="downtown seattle" data-price="1800" data-type="Apartment">
+                        <div class="property-image-container">
+                            <span class="price-badge">Rs.1,800/mo</span>
+                            <img src="apt1.jpg" class="card-img-top" alt="Modern Downtown Apartment">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Modern Downtown Apartment</h5>
+                            <p class="card-text">Rs1,800/month</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-bed"></i> 2 Bedrooms</li>
+                                <li><i class="fas fa-bath"></i> 2 Bathrooms</li>
+                                <li><i class="fas fa-ruler-combined"></i> 1,000 sq ft</li>
+                                <li><i class="fas fa-map-marker-alt"></i> Downtown Seattle</li>
+                            </ul>
+                            <button class="btn btn-primary view-details w-100">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card" data-location="capitol hill" data-price="2500" data-type="House">
+                        <div class="property-image-container">
+                            <span class="price-badge">Rs.2,500/mo</span>
+                            <img src="apt2.jpg" class="card-img-top" alt="Spacious Capitol Hill House">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Spacious Capitol Hill House</h5>
+                            <p class="card-text">Rs.2,500/month</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-bed"></i> 3 Bedrooms</li>
+                                <li><i class="fas fa-bath"></i> 2.5 Bathrooms</li>
+                                <li><i class="fas fa-ruler-combined"></i> 1,800 sq ft</li>
+                                <li><i class="fas fa-map-marker-alt"></i> Capitol Hill</li>
+                            </ul>
+                            <button class="btn btn-primary view-details w-100">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card" data-location="belltown" data-price="1500" data-type="Studio">
+                        <div class="property-image-container">
+                            <span class="price-badge">Rs.1,500/mo</span>
+                            <img src="apt3.jpg" class="card-img-top" alt="Cozy Belltown Studio">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Cozy Belltown Studio</h5>
+                            <p class="card-text">Rs.1,500/month</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-bed"></i> Studio</li>
+                                <li><i class="fas fa-bath"></i> 1 Bathroom</li>
+                                <li><i class="fas fa-ruler-combined"></i> 500 sq ft</li>
+                                <li><i class="fas fa-map-marker-alt"></i> Belltown</li>
+                            </ul>
+                            <button class="btn btn-primary view-details w-100">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Modal -->
+    <div class="modal fade" id="propertyModal" tabindex="-1" aria-labelledby="propertyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="propertyModalLabel">Property Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Content will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Property Modal -->
+    <div class="modal fade" id="addPropertyModal" tabindex="-1" aria-labelledby="addPropertyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addPropertyModalLabel">Add New Property</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPropertyForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="propertyTitle" class="form-label">Property Title</label>
+                                <input type="text" class="form-control" id="propertyTitle" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="propertyPrice" class="form-label">Monthly Rent (₹)</label>
+                                <input type="number" class="form-control" id="propertyPrice" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="propertyLocation" class="form-label">Location</label>
+                                <input type="text" class="form-control" id="propertyLocation" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="propertyTypeInput" class="form-label">Property Type</label>
+                                <select class="form-select" id="propertyTypeInput" required>
+                                    <option value="">Select type...</option>
+                                    <option value="Apartment">Apartment</option>
+                                    <option value="House">House</option>
+                                    <option value="Condo">Condo</option>
+                                    <option value="Studio">Studio</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="bedrooms" class="form-label">Bedrooms</label>
+                                <input type="number" class="form-control" id="bedrooms" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="bathrooms" class="form-label">Bathrooms</label>
+                                <input type="number" class="form-control" id="bathrooms" required step="0.5">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="squareFeet" class="form-label">Square Feet</label>
+                                <input type="number" class="form-control" id="squareFeet" required>
+                            </div>
+                           <div class="col-12">
+                               <label for="propertyImages" class="form-label">Property Images (Up to 5 images)</label>
+                               <input type="file" class="form-control" id="propertyImages" accept="image/*" multiple required>
+                               <small class="text-muted">First image will be used as the main display image</small>
+                               <div class="mt-2" id="imagePreviewContainer">
+                                   <div class="row g-2 image-preview-row"></div>
+                               </div>
+                           </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveProperty">Save Property</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>About Us</h5>
+                    <p>We help you find the perfect rental property that matches your needs and budget. Your dream home is just a search away.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="register.html">Home</a></li>
+                        <li><a href="buy.html">Buy</a></li>
+                        <li><a href="rent.html">Rent</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="rent.js"></script>
+</body>
+</html>

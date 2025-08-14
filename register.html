@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        /* Page background styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+            url('https://wallpapers.com/images/featured/new-york-aesthetic-pictures-hdj6cfehppy286jt.jpg') no-repeat center center/cover; /* Replace with actual image */
+        }
+
+        /* Left section text */
+        .info-section {
+            width: 50%;
+            padding: 50px;
+            color: white;
+        }
+
+        .info-section h1 {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .info-section p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        /* Login box styling */
+        .login-box {
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            width: 350px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-box h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .login-box label {
+            font-size: 14px;
+            font-weight: bold;
+            display: block;
+            margin: 5px 0;
+        }
+
+        .login-box input,
+        .login-box select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .login-box button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Section with Information -->
+    <div class="info-section">
+        <h1>Take control of the service experience during your property search & ownership journey</h1>
+        <p>📘 Provide more information about your property needs</p>
+        <p>❤️ Shortlist more properties for site visits & evaluation</p>
+        <p>⭐ Rate your experience with us and give feedback</p>
+        <p>👤 View assigned sales expert’s profile & request for change if required</p>
+        <p>📅 Manage your meetings/site visits schedule</p>
+    </div>
+
+    <!-- Login Box -->
+    <div class="login-box">
+        <h3>Login to Continue</h3>
+        <form action="http://localhost/Urbanhive/login.php" method="POST">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+        
+            <label>Role</label>
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="Customer">Customer</option>
+                <option value="Agent">Agent</option>
+            </select>
+        
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+        
+            <button type="submit">
+                <a href="homepage.html">Login</a>
+            </button>
+            
+        </form>
+        
+    </div>
+
+</body>
+</html>
